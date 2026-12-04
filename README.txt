@@ -68,10 +68,6 @@ Contact form safety:
 Find the bug contains three deliberate defects. The tests do not expect them
 to be fixed; they only check the working features of the challenge interface.
 
-The tests require internet access and run against the public website.
-Changes to website text or URLs may require updating test expectations.
-These are not screenshot comparison tests or a full accessibility audit.
-
 Before committing to Git:
   Include tests, pages, configuration, package.json, package-lock.json
   and this file. node_modules and reports are already excluded by .gitignore.
