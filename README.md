@@ -1,5 +1,7 @@
 # QA portfolio | Playwright regression tests
 
+[![Playwright Tests](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml/badge.svg?branch=main)](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml)
+
 35 browser tests written in TypeScript for my [live QA portfolio](https://gracjanst.github.io/website-portfolio/). They run against the deployed site on GitHub Pages, so you need internet access but no local web server.
 
 [Website source](https://github.com/GracjanSt/website-portfolio) · [Contact form tests](./tests/contact.spec.ts) · [Try the QA challenge](https://gracjanst.github.io/website-portfolio/#qa-lab)
@@ -10,9 +12,21 @@
 
 **Does the challenge reward investigation rather than hints?** The [playground tests](./tests/playground.spec.ts) verify that revealing hints alone earns no credit. They reproduce and report three deliberate defects: an incorrect total, an order accepted without an email address and a broken remove action. The tests expect these defects because they are part of the exercise.
 
+## When the tests run
+
+The [Playwright workflow](./.github/workflows/playwright.yml) checks the live site in Chromium, Firefox and WebKit. Each run covers 35 scenarios per engine (105 executions before retries).
+
+| Change | What happens |
+| --- | --- |
+| A push to `main` or a pull request targeting `main` in this repository | GitHub Actions runs the proposed tests against the published site. |
+| A push to `main` in the [portfolio repository](https://github.com/GracjanSt/website-portfolio) | The [deployment trigger](https://github.com/GracjanSt/website-portfolio/blob/main/.github/workflows/trigger-playwright.yml) waits for GitHub Pages to publish that commit, then starts this workflow on `main`. |
+| A manual check | Open [Playwright Tests](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml) and select **Run workflow**. |
+
+The deployment trigger confirms that the run was requested, not that the tests passed. Check the result here. Both manual and post-deployment runs appear as `workflow_dispatch`.
+
 ## Run locally
 
-From the repository root, with Node.js and npm installed:
+From the repository root, with Node.js (CI uses version 24) and npm installed:
 
 ```sh
 npm ci
@@ -27,7 +41,7 @@ npx playwright install
 npm run test:all
 ```
 
-The full run executes the same 35 scenarios in three engines (105 executions). The mobile checks use a 390 px viewport, not a physical device.
+The mobile checks use a 390 px viewport, not a physical device.
 
 ## Coverage
 
@@ -48,6 +62,10 @@ The full run executes the same 35 scenarios in three engines (105 executions). T
 - **Independent tests.** Each test gets a fresh browser context. Tests use Playwright assertions and browser events rather than fixed delays. For example, project tests start listening for a popup before clicking the link.
 
 ## Investigate a failure
+
+**In GitHub Actions:** Open the [workflow run](https://github.com/GracjanSt/website---playwright-testing/actions/workflows/playwright.yml) and check which step failed. CI runs the TypeScript check before the browser tests. If a report was generated, download `playwright-report` under **Artifacts** and extract it. Reports are retained for 14 days. CI uses one worker and retries failed tests up to twice.
+
+**Locally:**
 
 Open the latest HTML report with `npm run report`. To record a trace on the first attempt, rerun the affected suite with tracing enabled:
 
