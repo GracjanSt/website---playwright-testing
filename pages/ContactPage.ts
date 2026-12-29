@@ -15,6 +15,6 @@ export class ContactPage {
 
   async open() {
     await this.page.route('https://formspree.io/**', route => route.abort());
-    await this.page.goto('subpages/Contact.html');
+    return this.page.goto('subpages/contact.html');
   }
 }

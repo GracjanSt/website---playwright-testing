@@ -17,7 +17,7 @@ test('Mobile menu can be opened and closed', async ({ page }) => {
   await expect(navigation.locator('a')).toHaveCount(6);
   await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toBeVisible();
   await expect(navigation.getByText('Projects', { exact: true })).toBeVisible();
-  await expect(navigation.locator('a[href="./subpages/Skills.html"]')).toBeVisible();
+  await expect(navigation.locator('a[href="./subpages/skills.html"]')).toBeVisible();
   await expect(navigation.getByText('Experience', { exact: true })).toBeVisible();
   await expect(navigation.getByRole('link', { name: 'About me', exact: true })).toBeVisible();
   await expect(navigation.getByText("Let's talk", { exact: true })).toBeVisible();
@@ -47,7 +47,7 @@ test('Mobile menu opens "Projects" and closes after navigation', async ({ page }
 
   await navigation.getByText('Projects', { exact: true }).click();
 
-  await expect(page).toHaveURL(/\/subpages\/Projects\.html$/);
+  await expect(page).toHaveURL('subpages/projects.html');
   await expect(heading).toHaveText('Small builds. Real progress.', { useInnerText: true });
   await expect(navigation).toBeHidden();
   await expect(menuButton).toHaveAttribute('aria-expanded', 'false');

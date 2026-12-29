@@ -11,7 +11,7 @@ test('navigation opens "Projects"', async ({ page }) => {
 
   await projectsLink.click();
 
-  await expect(page).toHaveURL(/\/subpages\/Projects\.html$/);
+  await expect(page).toHaveURL('subpages/projects.html');
   await expect(heading).toHaveText('Small builds. Real progress.', { useInnerText: true });
   await expect(projectsLink).toHaveAttribute('aria-current', 'page');
 });
@@ -23,7 +23,7 @@ test('navigation opens "Skills"', async ({ page }) => {
 
   await skillsLink.click();
 
-  await expect(page).toHaveURL(/\/subpages\/Skills\.html$/);
+  await expect(page).toHaveURL('subpages/skills.html');
   await expect(heading).toHaveText('Good tools. Better together.', { useInnerText: true });
   await expect(skillsLink).toHaveAttribute('aria-current', 'page');
 });
@@ -35,7 +35,7 @@ test('navigation opens "Experience"', async ({ page }) => {
 
   await experienceLink.click();
 
-  await expect(page).toHaveURL(/\/subpages\/Experience\.html$/);
+  await expect(page).toHaveURL('subpages/experience.html');
   await expect(heading).toHaveText('A path shaped by practice.', { useInnerText: true });
   await expect(experienceLink).toHaveAttribute('aria-current', 'page');
 });
@@ -47,7 +47,7 @@ test('navigation opens "About me"', async ({ page }) => {
 
   await aboutLink.click();
 
-  await expect(page).toHaveURL(/\/subpages\/About%20me\.html$/);
+  await expect(page).toHaveURL('subpages/about-me.html');
   await expect(heading).toHaveText("A tester's mindset. A lore explorer's curiosity.", { useInnerText: true });
   await expect(aboutLink).toHaveAttribute('aria-current', 'page');
 });
@@ -59,7 +59,7 @@ test('navigation opens "Contact"', async ({ page }) => {
 
   await contactLink.click();
 
-  await expect(page).toHaveURL(/\/subpages\/Contact\.html$/);
+  await expect(page).toHaveURL('subpages/contact.html');
   await expect(heading).toHaveText('Good things start with a conversation.', { useInnerText: true });
   await expect(contactLink).toHaveAttribute('aria-current', 'page');
 });
@@ -74,6 +74,6 @@ test('"Home" returns from a subpage', async ({ page }) => {
   await homeLink.click();
 
   await expect(page).toHaveURL(/\/index\.html$/);
-  await expect(heading).toHaveText('A curious mind. A quality-first approach.', { useInnerText: true });
+  await expect(heading).toHaveText('I find what others miss. Before users do.', { useInnerText: true });
   await expect(homeLink).toHaveAttribute('aria-current', 'page');
 });

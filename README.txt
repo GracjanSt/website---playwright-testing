@@ -17,19 +17,20 @@ Useful commands:
 
 Other browsers:
   npx playwright install
-  npm run test:all          - Chromium, Firefox i WebKit
+  npm run test:all          - Chromium, Firefox and WebKit
 
-Scope: 24 tests
+Scope: 35 tests per browser
   home.spec.ts             - home page, links and Tester's view
   navigation.spec.ts       - navigation menu, subpages and the active link
-  contact.spec.ts          - required fields, invalid email and submission failure
+  contact.spec.ts          - validation, failure, mocked success and duplicate submission
   mobile.spec.ts           - menu at a width of 390 px, Escape and navigation
-  playground.spec.ts       - opening the challenge and resetting it
+  playground.spec.ts       - challenge controls, hints, reset and all three reports
   projects.spec.ts         - three local projects
+  not-found.spec.ts        - missing page, Easter egg and five legacy redirects
 
 Page Object Model (POM) basics:
   pages/ContactPage.ts is the only page object. It stores the email field,
-  message field and send button reused in all five contact tests.
+  message field and send button reused in all seven contact tests.
   new ContactPage(page) creates a page object for the current browser page.
   await contact.open() blocks real submissions and opens the contact page.
   await contact.emailInput.fill('tester@example.com') fills the email field.
@@ -38,7 +39,7 @@ Page Object Model (POM) basics:
   All other tests use local const locators instead of a page object, keeping
   selectors, actions and assertions together for easier reading.
   expect(...) stays in the tests: this is where we describe the expected result.
-  beforeEach opens the website before each test.
+  Most suites use beforeEach to open the website. The 404 tests navigate directly.
   Each test gets a separate page and does not depend on the previous test.
 
 Test names and locators are in English, just like the text on the website.
@@ -63,10 +64,16 @@ Contact form safety:
   route.abort() simulates a network failure. No messages are sent.
   The failure test checks the error message, draft preservation and absence
   of a confirmation.
-  Successful submission is not tested; it would require a mocked response.
+  The success and duplicate submission tests use route.fulfill() instead.
+  The duplicate submission test holds the first response until a second
+  submit event has been dispatched, then checks that only one POST was made.
 
-Find the bug contains three deliberate defects. The tests do not expect them
-to be fixed; they only check the working features of the challenge interface.
+Find the bug contains three deliberate defects. The tests reproduce and
+report the incorrect total, missing email validation and broken remove action.
+Hints alone must not increase the score.
+
+The 404 tests use GitHub Pages' custom error page. Legacy URLs must redirect
+to the current subpages without losing the query string or fragment.
 
 Before committing to Git:
   Include tests, pages, configuration, package.json, package-lock.json
